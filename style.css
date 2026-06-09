@@ -1,0 +1,874 @@
+
+
+
+
+:root {
+  /* Ana renkler */
+  --navy:          #070718;       /* En koyu arka plan */
+  --navy-2:        #0d0d2b;       /* Orta katman */
+  --navy-3:        #12124a;       /* Dekoratif daireler */
+  --blue:          #4f6ef7;       /* Ana aksan — daha yumuşak mavi */
+  --blue-bright:   #6b84ff;       /* Hover/vurgu */
+  --blue-glow:     rgba(79,110,247,0.35);
+  --purple:        #8b5cf6;       /* İkincil aksan */
+  --gradient:      linear-gradient(135deg, #4f6ef7 0%, #8b5cf6 100%);
+  --gradient-text: linear-gradient(135deg, #7b9fff 0%, #c084fc 100%);
+
+  /* Cam efekti (glassmorphism) */
+  --glass-bg:      rgba(255,255,255,0.05);
+  --glass-border:  rgba(255,255,255,0.1);
+  --glass-hover:   rgba(255,255,255,0.08);
+  --glass-blur:    blur(16px);
+
+  /* Metin */
+  --text-primary:  rgba(255,255,255,0.95);
+  --text-secondary:rgba(255,255,255,0.6);
+  --text-muted:    rgba(255,255,255,0.35);
+
+  /* Tipografi */
+  --font-display:  'Barlow Condensed', sans-serif;
+  --font-body:     'DM Sans', sans-serif;
+
+  /* Düzen */
+  --navbar-h:    68px;
+  --radius-card: 20px;
+  --max-w:       1080px;
+  --pad-card:    2.5rem;
+
+  /* Geçiş */
+  --t-fast: 0.16s ease;
+  --t-med:  0.28s ease;
+  --t-slow: 0.5s ease;
+}
+
+
+/* ─────────────────────────────────────────────────
+   2. RESET & TEMEL
+───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Sayfanın tamamına yayılan arka plan ışık daireleri */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 800px; height: 800px;
+  top: -200px; right: -200px;
+  background: radial-gradient(circle, rgba(79,110,247,0.12) 0%, transparent 65%);
+}
+body::after {
+  width: 600px; height: 600px;
+  bottom: -150px; left: -150px;
+  background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 65%);
+}
+
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+
+/* ─────────────────────────────────────────────────
+   3. KARŞILAMA EKRANI
+───────────────────────────────────────────────────── */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity var(--t-slow);
+}
+
+.welcome-screen.hiding { opacity: 0; pointer-events: none; }
+
+.welcome-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.welcome-bg-circle--1 {
+  width: 700px; height: 700px;
+  top: -250px; right: -150px;
+  background: radial-gradient(circle, rgba(79,110,247,0.18) 0%, transparent 65%);
+}
+.welcome-bg-circle--2 {
+  width: 500px; height: 500px;
+  bottom: -150px; left: -100px;
+  background: radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 65%);
+}
+.welcome-bg-circle--3 {
+  width: 300px; height: 300px;
+  top: 40%; left: 15%;
+  background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  animation: welcomeIn 0.8s ease forwards;
+}
+
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: welcomeIn 0.8s 0.1s ease both;
+}
+.welcome-eyebrow-line {
+  display: block; width: 40px; height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+
+.welcome-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+  animation: welcomeIn 0.8s 0.15s ease both;
+}
+.welcome-name-first {
+  display: block;
+  font-size: clamp(4rem, 10vw, 8rem);
+  color: rgba(255,255,255,0.95);
+  letter-spacing: -0.01em;
+}
+.welcome-name-last {
+  display: block;
+  font-size: clamp(4rem, 10vw, 8rem);
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.01em;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  animation: welcomeIn 0.8s 0.2s ease both;
+}
+
+.welcome-slogan {
+  font-size: clamp(0.88rem, 1.8vw, 1.05rem);
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  animation: welcomeIn 0.8s 0.25s ease both;
+}
+
+.welcome-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gradient);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  box-shadow: 0 0 40px var(--blue-glow);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+  animation: welcomeIn 0.8s 0.3s ease both;
+}
+.welcome-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 60px rgba(79,110,247,0.55);
+  filter: brightness(1.1);
+}
+.welcome-cta svg { width: 18px; height: 18px; transition: transform var(--t-fast); }
+.welcome-cta:hover svg { transform: translateX(4px); }
+
+.welcome-github {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.82rem; letter-spacing: 0.04em;
+  transition: color var(--t-fast);
+  animation: welcomeIn 0.8s 0.4s ease both;
+}
+.welcome-github:hover { color: var(--text-secondary); }
+
+
+/* ─────────────────────────────────────────────────
+   4. NAVBAR — Frosted Glass
+───────────────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  /* Cam efekti navbar */
+  background: rgba(7,7,24,0.75);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  height: var(--navbar-h);
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  animation: slideDown 0.4s ease forwards;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+.nav-container {
+  max-width: var(--max-w);
+  margin: 0 auto; height: 100%;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem; gap: 1rem;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  letter-spacing: 0.03em; flex-shrink: 0;
+  border-radius: 8px; padding: 0.3rem 0.5rem;
+  transition: opacity var(--t-fast);
+}
+.nav-logo:hover { opacity: 0.75; }
+.nav-icon { width: 30px; height: 22px; flex-shrink: 0; }
+
+.nav-links {
+  display: flex; align-items: center;
+  gap: 0.2rem; flex: 1; justify-content: center;
+}
+
+.nav-link {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.95rem; font-weight: 500;
+  padding: 0.45rem 0.9rem; border-radius: 8px;
+  white-space: nowrap;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-link:hover,
+.nav-link.active,
+.nav-link:focus-visible {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+
+.dropdown-arrow {
+  width: 11px; height: 7px;
+  transition: transform var(--t-fast); flex-shrink: 0;
+}
+.nav-item-dropdown.open .dropdown-arrow { transform: rotate(180deg); }
+
+
+/* ─────────────────────────────────────────────────
+   5. HAMBURGER
+───────────────────────────────────────────────────── */
+.hamburger {
+  display: none;
+  flex-direction: column; justify-content: center;
+  gap: 5px; width: 40px; height: 40px; padding: 8px;
+  border-radius: 8px; flex-shrink: 0;
+  transition: background var(--t-fast);
+}
+.hamburger:hover { background: var(--glass-hover); }
+.ham-bar {
+  display: block; height: 2px; width: 100%;
+  background: var(--text-secondary); border-radius: 2px;
+  transform-origin: center;
+  transition: transform var(--t-med), opacity var(--t-fast);
+}
+.hamburger.open .ham-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open .ham-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open .ham-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ─────────────────────────────────────────────────
+   6. DROPDOWN MENÜ — Glass
+───────────────────────────────────────────────────── */
+.nav-item-dropdown { position: relative; }
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  /* Cam dropdown */
+  background: rgba(13,13,43,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+  padding: 0.4rem; min-width: 240px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--t-med), transform var(--t-med), visibility var(--t-med);
+  z-index: 800;
+}
+.nav-item-dropdown.open .dropdown-menu {
+  opacity: 1; visibility: visible; pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-item {
+  display: block; width: 100%; text-align: left;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.dropdown-item:hover,
+.dropdown-item:focus-visible {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+.dropdown-item.active {
+  background: rgba(79,110,247,0.2);
+  color: var(--blue-bright);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 0.3rem 0.5rem;
+}
+
+
+/* ─────────────────────────────────────────────────
+   7. CV İNDİR BUTONU
+───────────────────────────────────────────────────── */
+.cv-btn {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--gradient);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.88rem; font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  white-space: nowrap; flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(79,110,247,0.3);
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+.cv-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(79,110,247,0.5);
+  filter: brightness(1.1);
+}
+
+
+/* ─────────────────────────────────────────────────
+   8. VIEW SİSTEMİ
+───────────────────────────────────────────────────── */
+.view-container {
+  flex: 1; position: relative; z-index: 1;
+  max-width: var(--max-w); width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.view { display: none; }
+.view.active {
+  display: block;
+  animation: viewIn 0.3s ease forwards;
+}
+
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ─────────────────────────────────────────────────
+   9. KART YAPISI — Glassmorphism
+   
+   Cam efekti için 3 şey gerekir:
+   1. Yarı şeffaf arka plan (rgba)
+   2. backdrop-filter: blur() — arka planı bulanıklaştırır
+   3. İnce parlak kenarlık (rgba white border)
+───────────────────────────────────────────────────── */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.3),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.08); /* Üst kenar parlaması */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Kartın üst kısmında ince gradient şerit */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(79,110,247,0.5) 30%,
+    rgba(139,92,246,0.5) 70%,
+    transparent 100%);
+}
+
+.card-inner { padding: var(--pad-card); }
+
+/* Sayfa başlığı — gradient metin */
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--glass-border);
+  /* Gradient metin efekti */
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* ─────────────────────────────────────────────────
+   10. HERO / HAKKIMDA
+───────────────────────────────────────────────────── */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2.5rem; align-items: center; min-height: 420px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: 0.02em; margin-bottom: 1.5rem;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-title span { display: block; }
+
+.hero-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.8; margin-bottom: 1.75rem;
+  text-align: justify; max-width: 480px;
+}
+
+.github-link {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.88rem; color: var(--text-muted);
+  transition: color var(--t-fast);
+}
+.github-link:hover { color: var(--blue-bright); }
+.arrow-line { width: 110px; height: 12px; flex-shrink: 0; }
+
+.hero-image-wrap { display: flex; justify-content: flex-end; }
+
+/* Fotoğraf placeholder — cam efektiyle */
+.img-placeholder {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.placeholder-icon { width: 52px; height: 52px; opacity: 0.3; }
+
+.hero-img-placeholder { width: 100%; max-width: 320px; aspect-ratio: 3/4; }
+.hero-img {
+  width: 100%; max-width: 320px;
+  aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+}
+
+
+/* ─────────────────────────────────────────────────
+   11. DENEYİMLER
+───────────────────────────────────────────────────── */
+.experience-list {
+  border-left: 2px solid rgba(79,110,247,0.4);
+  padding-left: 1.5rem;
+  display: flex; flex-direction: column;
+}
+
+.experience-item {
+  padding: 1.25rem 0.5rem 1.25rem 0;
+  border-bottom: 1px solid var(--glass-border);
+  border-radius: 0 10px 10px 0;
+  transition: padding-left var(--t-fast), background var(--t-fast);
+}
+.experience-item:last-child { border-bottom: none; }
+.experience-item:hover {
+  padding-left: 0.75rem;
+  background: var(--glass-hover);
+}
+
+.exp-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 1rem;
+  margin-bottom: 0.35rem; flex-wrap: wrap;
+}
+
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--text-primary); letter-spacing: 0.03em;
+}
+
+.exp-badge {
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--blue-bright);
+  background: rgba(79,110,247,0.15);
+  border: 1px solid rgba(79,110,247,0.3);
+  padding: 0.2rem 0.65rem; border-radius: 20px;
+  white-space: nowrap; flex-shrink: 0; margin-top: 0.1rem;
+}
+
+.exp-company { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.2rem; }
+.exp-date    { font-size: 0.82rem; color: var(--blue-bright); font-weight: 500; }
+
+
+/* ─────────────────────────────────────────────────
+   12. İLETİŞİM
+───────────────────────────────────────────────────── */
+.contact-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2.5rem; align-items: center;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: 0.02em; margin-bottom: 2rem;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.contact-title span { display: block; }
+
+.contact-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.contact-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0.7rem 1.2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+}
+.contact-item:hover {
+  border-color: rgba(79,110,247,0.4);
+  background: var(--glass-hover);
+  box-shadow: 0 0 20px rgba(79,110,247,0.1);
+}
+
+.contact-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; color: var(--text-muted); flex-shrink: 0;
+}
+.contact-icon svg { width: 100%; height: 100%; }
+
+.contact-value {
+  font-size: 0.87rem; color: var(--text-secondary);
+  word-break: break-all; transition: color var(--t-fast);
+}
+.contact-value--link:hover { color: var(--blue-bright); }
+
+.contact-image-wrap { display: flex; justify-content: flex-end; }
+.contact-img-placeholder { width: 100%; max-width: 360px; aspect-ratio: 4/3; }
+.contact-img {
+  width: 100%; max-width: 360px;
+  aspect-ratio: 4/3; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--glass-border);
+}
+
+
+/* ─────────────────────────────────────────────────
+   13. TEKNİK YETKİNLİKLER
+───────────────────────────────────────────────────── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-category {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px; padding: 1.25rem;
+  transition: border-color var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+  position: relative; overflow: hidden;
+}
+/* Her kartın üst gradient şeridi */
+.skill-category::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,
+    transparent, rgba(79,110,247,0.4), transparent);
+}
+.skill-category:hover {
+  border-color: rgba(79,110,247,0.3);
+  background: var(--glass-hover);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.skill-category-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+.skill-cat-icon { font-size: 1.3rem; line-height: 1; }
+.skill-cat-title {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--text-primary); letter-spacing: 0.03em;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.skill-tag {
+  font-size: 0.76rem; font-weight: 600;
+  padding: 0.28rem 0.7rem; border-radius: 20px;
+  letter-spacing: 0.02em;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+.skill-tag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+/* Mavi — Test & QA, Programming */
+.skill-tag--primary {
+  background: rgba(79,110,247,0.2);
+  color: #a5b8ff;
+  border: 1px solid rgba(79,110,247,0.35);
+}
+/* Mor — ERP sistemler */
+.skill-tag--dark {
+  background: rgba(139,92,246,0.2);
+  color: #c4a8ff;
+  border: 1px solid rgba(139,92,246,0.35);
+}
+/* Açık — Data, Araçlar */
+.skill-tag--soft {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.empty-state {
+  font-size: 0.95rem; color: var(--text-muted);
+  font-style: italic; padding: 2rem 0;
+  border-left: 2px solid var(--glass-border);
+  padding-left: 1.5rem;
+}
+
+/* hero-desc dark tema için */
+.hero-desc { color: var(--text-secondary); }
+
+
+/* ─────────────────────────────────────────────────
+   14. FOOTER
+───────────────────────────────────────────────────── */
+.footer {
+  position: relative; z-index: 1;
+  text-align: center; padding: 1.5rem;
+  font-size: 0.8rem; color: var(--text-muted);
+  border-top: 1px solid var(--glass-border);
+}
+
+
+/* ─────────────────────────────────────────────────
+   15. RESPONSIVE
+───────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  :root { --pad-card: 1.75rem; }
+  .hero-layout { grid-template-columns: 1fr; min-height: auto; }
+  .hero-image-wrap { justify-content: flex-start; }
+  .hero-img-placeholder, .hero-img { max-width: 220px; aspect-ratio: 1/1; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-image-wrap { justify-content: flex-start; }
+  .contact-img-placeholder, .contact-img { max-width: 100%; aspect-ratio: 16/9; }
+}
+
+@media (max-width: 600px) {
+  :root { --navbar-h: 60px; --pad-card: 1.25rem; --radius-card: 14px; }
+  .view-container { padding: 1.25rem 1rem; }
+  .welcome-name-first,
+  .welcome-name-last { font-size: clamp(3rem, 15vw, 5rem); }
+  .welcome-cta { font-size: 0.9rem; padding: 0.75rem 1.5rem; }
+  .hamburger { display: flex; }
+  .cv-btn { font-size: 0.78rem; padding: 0.4rem 0.8rem; }
+  .nav-links {
+    display: none; position: fixed;
+    top: var(--navbar-h); left: 0; right: 0;
+    background: rgba(7,7,24,0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column; align-items: stretch;
+    padding: 0.75rem 1rem 1.25rem;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    z-index: 850;
+  }
+  .nav-links.open { display: flex; }
+  .nav-link { justify-content: space-between; padding: 0.8rem 1rem; font-size: 1rem; border-radius: 10px; }
+  .dropdown-menu {
+    position: static; transform: none !important;
+    box-shadow: none;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px; padding: 0;
+    max-height: 0; overflow: hidden;
+    opacity: 1; visibility: visible; pointer-events: none;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    margin-top: 0.25rem;
+  }
+  .nav-item-dropdown.open .dropdown-menu { max-height: 400px; pointer-events: all; padding: 0.3rem 0; }
+  .dropdown-item { padding: 0.6rem 1rem; font-size: 0.85rem; }
+  .dropdown-divider { background: var(--glass-border); }
+  .hero-title { font-size: 2.6rem; }
+  .hero-desc { text-align: left; }
+  .experience-list { padding-left: 1rem; }
+  .exp-header { flex-direction: column; gap: 0.3rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+.project-card{
+  cursor:pointer;
+}
+
+.project-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:9999;
+
+  justify-content:center;
+  align-items:center;
+}
+
+.project-modal.active{
+  display:flex;
+}
+
+.slider-image{
+  max-width:80%;
+  max-height:80%;
+  border-radius:12px;
+}
+
+.slider-btn{
+  color:white;
+  font-size:40px;
+  padding:20px;
+  cursor:pointer;
+}
+
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:40px;
+  color:white;
+  font-size:50px;
+  cursor:pointer;
+}
+.contact-message{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-end;
+  text-align:right;
+  height:100%;
+}
+
+.contact-message-title{
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight:800;
+  line-height:0.9;
+  margin-bottom:1.5rem;
+
+  background: var(--gradient-text);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.contact-message-title span{
+  display:block;
+}
+
+.contact-message-tags{
+  display:flex;
+  gap:12px;
+  margin-bottom:1.2rem;
+  flex-wrap:wrap;
+}
+
+.contact-message-tags span{
+  padding:6px 14px;
+  border-radius:20px;
+  background:rgba(79,110,247,0.15);
+  border:1px solid rgba(79,110,247,0.3);
+  color:var(--blue-bright);
+  font-size:0.8rem;
+  font-weight:600;
+}
+
+.contact-message-text{
+  max-width:320px;
+  color:var(--text-secondary);
+  line-height:1.8;
+}
